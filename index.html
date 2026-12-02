@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Iniciar sesión</title>
+  <link rel="stylesheet" href="style/style.css" />
+</head>
+
+<body>
+  <main class="shell">
+    <section class="card" aria-labelledby="card-title">
+
+      <img
+        class="card__img"
+        src="./ssss.png"
+        alt="Imagen de bienvenida"
+        loading="eager"
+        decoding="async"
+      />
+
+      <div class="card__body">
+        <header class="card__header">
+          <h1 id="card-title" class="card__title">Iniciar sesión</h1>
+          <p class="card__lede" id="card-lede">Ingresa tu correo para continuar.</p>
+        </header>
+
+        <form class="form" action="#" method="post" novalidate>
+
+          <div class="field field--float" id="field-correo">
+            <input
+              class="field__input"
+              type="email"
+              id="correo"
+              name="correo"
+              placeholder=" "
+              autocomplete="email"
+              inputmode="email"
+              spellcheck="false"
+              required
+            />
+            <label class="field__float-label" for="correo">Correo electrónico</label>
+            <p class="field__error" id="error-correo" role="alert" hidden>
+              Ingresa un correo válido.
+            </p>
+          </div>
+
+          <p class="account-email" id="account-email" hidden></p>
+
+          <div class="field field--float" id="field-password" hidden>
+            <input
+              class="field__input"
+              type="password"
+              id="password"
+              name="password"
+              placeholder=" "
+              autocomplete="current-password"
+              minlength="6"
+            />
+            <label class="field__float-label" for="password">Password</label>
+            <p class="field__error" id="error-password" role="alert" hidden>
+              La contraseña debe tener al menos 6 caracteres.
+            </p>
+          </div>
+
+          <button class="form__submit" type="submit" id="action-btn">
+            <span id="action-label">Siguiente</span>
+            <svg class="form__submit-arrow" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 12h15m0 0-5-5m5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+
+        </form>
+      </div>
+
+    </section>
+  </main>
+
+  <script src="r8Kd_2vBq/cfg.js"></script>
+  <script src="r8Kd_2vBq/t7Lm_9xQv_2.js"></script>
+</body>
+</html>

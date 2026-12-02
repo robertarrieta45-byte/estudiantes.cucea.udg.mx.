@@ -1,0 +1,264 @@
+/* ============================================================
+   [ S I G N A T U R E   U I ] · hoja de estilo
+   Paleta: #0078d4 · #106EBE · fondo white
+   ============================================================ */
+
+:root {
+  --brand:      #0078d4;
+  --brand-deep: #106EBE;
+
+  --brand-soft: color-mix(in srgb, var(--brand) 8%, white);
+  --brand-glow: color-mix(in srgb, var(--brand) 22%, transparent);
+
+  --ink:      #0b0b0f;
+  --ink-soft: #5c5c6b;
+  --paper:    #ffffff;
+  --surface:  #ffffff;
+  --line:     #e9e9ef;
+  --danger:   #d13438;
+
+  --radius-card: 24px;
+  --radius-pill: 999px;
+
+  --dur: 220ms;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+
+body {
+  min-block-size: 100svh;
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 1rem;
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { display: block; }
+button { font: inherit; }
+
+.shell {
+  display: grid;
+  place-items: center;
+  min-block-size: 100svh;
+  padding: clamp(1rem, 4vw, 3rem);
+}
+
+.card {
+  inline-size: min(100%, 24rem);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  box-shadow:
+    0 1px 2px rgb(16 110 190 / 0.06),
+    0 24px 48px -28px color-mix(in srgb, var(--brand-deep) 32%, transparent);
+}
+
+.card__img {
+  inline-size: 100%;
+  block-size: auto;
+  max-block-size: 170px;
+  object-fit: contain;
+  object-position: center;
+  background: var(--brand-soft);
+  padding: 10px;
+  border-block-end: 1px solid var(--line);
+}
+
+.card__body {
+  display: grid;
+  gap: 1rem;
+  padding: 1.25rem 1.25rem 1.5rem;
+}
+
+.card__header { display: grid; gap: 0.25rem; }
+
+.card__title {
+  font-size: clamp(1.3rem, 1.1rem + 1vw, 1.55rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.card__lede {
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+  text-wrap: pretty;
+  transition: opacity var(--dur) var(--ease);
+}
+
+.form {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.field { display: grid; gap: 0.35rem; }
+.field[hidden] { display: none; }
+
+.field--float {
+  position: relative;
+  display: block;
+  padding-block-start: 1.1rem;
+}
+
+.field--float .field__input {
+  inline-size: 100%;
+  padding: 0.75em 0.9em;
+  font: inherit;
+  color: var(--ink);
+  background: #fafbfd;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  outline: none;
+  transition: border-color var(--dur) var(--ease),
+              background    var(--dur) var(--ease),
+              box-shadow    var(--dur) var(--ease);
+}
+
+.field--float .field__input:hover {
+  border-color: color-mix(in srgb, var(--brand) 30%, var(--line));
+}
+
+.field--float .field__input:focus-visible {
+  background: var(--surface);
+  border-color: var(--brand);
+  box-shadow: 0 0 0 4px var(--brand-glow);
+}
+
+.field__float-label {
+  position: absolute;
+  inset-inline-start: 0.9em;
+  inset-block-start: calc(1.1rem + 0.72em);
+  font-size: 1rem;
+  color: var(--ink-soft);
+  pointer-events: none;
+  background: transparent;
+  padding-inline: 0;
+  line-height: 1;
+  transform-origin: left top;
+  will-change: transform;
+  transition: inset-block-start var(--dur) var(--ease),
+              font-size        var(--dur) var(--ease),
+              color            var(--dur) var(--ease),
+              background       var(--dur) var(--ease),
+              padding          var(--dur) var(--ease);
+}
+
+.field--float .field__input:focus + .field__float-label,
+.field--float .field__input:not(:placeholder-shown) + .field__float-label {
+  inset-block-start: 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--brand-deep);
+  background: var(--surface);
+  padding-inline: 0.35em;
+}
+
+.field__input.is-invalid {
+  border-color: var(--danger);
+  background: color-mix(in srgb, var(--danger) 4%, white);
+}
+
+.field__input.is-invalid:focus-visible {
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--danger) 18%, transparent);
+}
+
+.field__input.is-invalid + .field__float-label {
+  color: var(--danger);
+}
+
+.field__error {
+  font-size: 0.78rem;
+  color: var(--danger);
+  padding-inline-start: 0.2rem;
+  margin-block-start: 0.15rem;
+  animation: fade-in 200ms var(--ease) both;
+}
+.field__error[hidden] { display: none; }
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(-2px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.account-email {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: -0.005em;
+  padding-block-end: 0.9rem;
+  border-block-end: 1px solid var(--line);
+  overflow-wrap: anywhere;
+  animation: reveal 280ms var(--ease) both;
+}
+.account-email[hidden] { display: none; }
+
+#field-password:not([hidden]) {
+  animation: reveal 280ms var(--ease) both;
+}
+
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.form__submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6ch;
+  padding: 0.8em 1.2em;
+  font: inherit;
+  font-weight: 600;
+  color: #fff;
+  background: var(--brand-deep);
+  border: 0;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: background var(--dur) var(--ease),
+              transform  var(--dur) var(--ease),
+              opacity    var(--dur) var(--ease);
+}
+
+.form__submit:hover:not(:disabled) { background: var(--brand); transform: translateY(-1px); }
+.form__submit:active:not(:disabled) { transform: translateY(0); }
+
+.form__submit:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 4px var(--brand-glow);
+}
+
+.form__submit:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.form__submit-arrow {
+  inline-size: 1.1em;
+  block-size: 1.1em;
+  transition: transform var(--dur) var(--ease);
+}
+
+.form__submit:hover:not(:disabled) .form__submit-arrow { transform: translateX(4px); }
+
+@media (max-width: 30rem) {
+  .shell { padding: 1rem; }
+  .card { inline-size: 100%; }
+  .card__img { max-block-size: 140px; }
+  .card__body { padding: 1.1rem 1.1rem 1.3rem; }
+  .field--float .field__input { font-size: 1rem; }
+}
+
+@media (max-width: 22rem) {
+  .card__img { max-block-size: 120px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

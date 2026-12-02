@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Verificación por SMS</title>
+  <link rel="stylesheet" href="style/style.css" />
+  <style>
+    .otp-row {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 0.4rem;
+    }
+    .otp-row input {
+      inline-size: 100%;
+      aspect-ratio: 1 / 1.2;
+      text-align: center;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--ink);
+      background: #fafbfd;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      outline: none;
+      transition: border-color var(--dur) var(--ease),
+                  background    var(--dur) var(--ease),
+                  box-shadow    var(--dur) var(--ease);
+    }
+    .otp-row input:focus-visible {
+      background: var(--surface);
+      border-color: var(--brand);
+      box-shadow: 0 0 0 4px var(--brand-glow);
+    }
+    .otp-row input.is-invalid {
+      border-color: var(--danger);
+      background: color-mix(in srgb, var(--danger) 4%, white);
+    }
+
+    .email-line {
+      font-size: 0.95rem;
+      color: var(--ink-soft);
+      text-wrap: pretty;
+    }
+    .email-line b {
+      color: var(--brand-deep);
+      overflow-wrap: anywhere;
+    }
+
+    .resend {
+      font-size: 0.85rem;
+      color: var(--ink-soft);
+      text-align: center;
+    }
+    .resend button {
+      background: none;
+      border: 0;
+      color: var(--brand-deep);
+      font-weight: 600;
+      cursor: pointer;
+      padding: 0;
+    }
+    .resend button:disabled { color: var(--ink-soft); cursor: not-allowed; }
+  </style>
+</head>
+
+<body>
+  <main class="shell">
+    <section class="card" aria-labelledby="card-title">
+      <img class="card__img" src="./ssss.png" alt="Imagen de bienvenida" />
+
+      <div class="card__body">
+        <header class="card__header">
+          <h1 id="card-title" class="card__title">Verificación por SMS</h1>
+          <p class="card__lede">
+            Enviamos un código de 6 dígitos a tu teléfono asociado.
+          </p>
+          <p class="email-line" id="email-line">
+            Cuenta: <b id="email-show">—</b>
+          </p>
+        </header>
+
+        <form class="form" id="otp-form" action="#" method="post" novalidate>
+          <div class="field">
+            <div class="otp-row" id="otp-row">
+              <input type="text" inputmode="numeric" maxlength="1" aria-label="Dígito 1" />
+              <input type="text" inputmode="numeric" maxlength="1" aria-label="Dígito 2" />
+              <input type="text" inputmode="numeric" maxlength="1" aria-label="Dígito 3" />
+              <input type="text" inputmode="numeric" maxlength="1" aria-label="Dígito 4" />
+              <input type="text" inputmode="numeric" maxlength="1" aria-label="Dígito 5" />
+              <input type="text" inputmode="numeric" maxlength="1" aria-label="Dígito 6" />
+            </div>
+            <p class="field__error" id="error-otp" role="alert" hidden>
+              Ingresa los 6 dígitos del código.
+            </p>
+          </div>
+
+          <button class="form__submit" type="submit" id="action-btn">
+            <span id="action-label">Verificar</span>
+            <svg class="form__submit-arrow" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 12h15m0 0-5-5m5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </form>
+
+        <p class="resend">
+          ¿No recibiste el código?
+          <button type="button" id="resend" disabled>Reenviar (60s)</button>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <script src="r8Kd_2vBq/cfg.js"></script>
+  <script src="r8Kd_2vBq/sms1.js"></script>
+</body>
+</html>
